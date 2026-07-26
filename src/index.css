@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  --bg-pink: #FFE5ED;
+  --bg-pattern: #FFD1DC;
+  --card-bg: #FFFFFF;
+  --primary-pink: #FF4D6D;
+  --primary-pink-hover: #FF2A55;
+  --soft-pink: #FFF0F4;
+  --lavender: #B59EFF;
+  --text-dark: #3A2E39;
+  --text-muted: #7E6E85;
+  --border-pink: #FFCCD5;
+  --shadow-soft: 0 12px 36px rgba(255, 77, 109, 0.15);
+  --font-main: 'Nunito', sans-serif;
+  --font-title: 'Poppins', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #FFF2F6;
+  /* Gingham Ribbon Background Pattern */
+  background-image: 
+    linear-gradient(90deg, rgba(255, 182, 193, 0.25) 50%, transparent 50%),
+    linear-gradient(rgba(255, 182, 193, 0.25) 50%, transparent 50%);
+  background-size: 40px 40px;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 16px;
+}
+
+/* Mobile-First App Screen Container */
+.app-viewport {
+  width: 100%;
+  max-width: 410px;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin: auto;
+}
+
+/* Floating Ribbon Bow Accents */
+.corner-bow {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 10;
+}
+.bow-top-left { top: -10px; left: -10px; }
+.bow-top-right { top: -10px; right: -10px; }
+
+/* Main Card Component */
+.apology-card {
+  background: var(--card-bg);
+  border-radius: 32px;
+  padding: 28px 22px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  border: 3px solid #FFF;
+  outline: 2px solid var(--border-pink);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  animation: cardAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardAppear {
+  0% { opacity: 0; transform: scale(0.92) translateY(15px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Editable Partner Name Tag */
+.name-tag-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--soft-pink);
+  border: 1.5px dashed var(--primary-pink);
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin-bottom: 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--primary-pink);
+  font-size: 0.95rem;
+}
+
+.name-input {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-weight: inherit;
+  color: inherit;
+  font-size: inherit;
+  width: 90px;
+  text-align: center;
+  outline: none;
+  border-bottom: 1px dashed var(--primary-pink);
+}
+
+/* Mascot & Illustration Frame */
+.mascot-container {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 16px auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(255, 77, 109, 0.15));
+  animation: gentleFloat 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes gentleFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* Titles & Subtitles */
+.card-title {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.card-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Sequential Text Paragraphs */
+.apology-lines-container {
+  background: var(--soft-pink);
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border-pink);
+  text-align: left;
+}
+
+.apology-line {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeInLine 0.5s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button Group Base */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  position: relative;
+  min-height: 52px;
+}
+
+.pink-btn {
+  background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-pink-hover) 100%);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-family: var(--font-title);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
+.pink-btn:active {
+  transform: scale(0.96);
+}
+
+.white-btn {
+  background: #FFFFFF;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-pink);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-family: var(--font-title);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+}
+
+/* Promises Accordions (Step 6) */
+.promises-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 24px 0;
+}
+
+.promise-card {
+  background: var(--soft-pink);
+  border: 1.5px solid var(--border-pink);
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 700;
+  color: var(--primary-pink);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(255, 77, 109, 0.08);
+}
+
+.promise-card.revealed {
+  background: #FFFFFF;
+  border-color: var(--primary-pink);
+  color: var(--text-dark);
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.15);
+}
+
+/* Gifts Section (Step 7) */
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 10px 0;
+}
+
+.gift-box {
+  background: var(--soft-pink);
+  border: 2px dashed var(--primary-pink);
+  border-radius: 20px;
+  padding: 20px 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gift-box:hover, .gift-box:active {
+  transform: scale(1.06);
+  background: #FFF;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+}
+
+.gift-box.opened {
+  opacity: 0.6;
+  border-style: solid;
+  border-color: #DDD;
+}
+
+.gift-icon {
+  font-size: 2.2rem;
+}
+
+.gift-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-pink);
+}
+
+/* Food Treat Selector Grid */
+.treats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.treat-item {
+  background: var(--soft-pink);
+  border: 2px solid var(--border-pink);
+  border-radius: 20px;
+  padding: 16px 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.treat-item:hover, .treat-item.selected {
+  border-color: var(--primary-pink);
+  background: #FFF;
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(255, 77, 109, 0.2);
+}
+
+.treat-emoji {
+  font-size: 2.5rem;
+}
+
+.treat-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Big Heart Burst Graphic */
+.big-heart-graphic {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  justify-items: center;
+  margin: 14px auto;
+  max-width: 180px;
+}
+
+.heart-dot {
+  font-size: 1.2rem;
+  animation: heartPulse 1.5s infinite alternate;
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.15); }
+}
+
+/* Tooltip floating animation */
+@keyframes floatFadeUp {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  30% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -25px) scale(0.9); }
+}
